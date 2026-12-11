@@ -13,7 +13,7 @@ jobs:
       packages: write
     steps:
       - name: Check out the git repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Get the latest patch
         run: echo "PATCH=$(ls -1 | tail -n 1 | xargs -I{}  basename {} .sql)" >> $GITHUB_ENV
