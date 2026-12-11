@@ -27,12 +27,16 @@ LABEL org.opencontainers.image.title="Migration Manager" \
    org.opencontainers.image.description="Utility for applying DB migrations to a running site" \
    org.opencontainers.image.licenses="MIT"
 
-COPY . /app
-
 WORKDIR /app
+
+# Copy only the files npm needs first, so the install layer stays cached
+# until the package files change. The source is copied after the install.
+COPY package.json package-lock.json .npmrc ./
 
 # Reproducible install; use npm i -f only if npm ci fails (e.g. peer deps)
 RUN npm ci && npm cache clean --force
+
+COPY . /app
 
 # Security: run as non-root (base image should provide node user)
 RUN chown -R node:node /app
